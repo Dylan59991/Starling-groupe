@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon compte | Starling Group</title><meta name="description" content="Espace membre de Starling Group.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101010;color:#f5f0e7;font:16px/1.6 Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:22px max(5%,20px);border-bottom:1px solid #493c29}
+header a{color:#d8b978;text-decoration:none}.brand{font-weight:bold;letter-spacing:3px}
+nav{display:flex;align-items:center;gap:16px;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+main{width:min(94%,510px);margin:56px auto 80px}h1{font:normal clamp(36px,6vw,60px)/1.1 Georgia,serif;color:#d8b978;margin:0 0 15px}
+p{color:#c4bcb0}h2{font-size:21px}label{display:block;margin:17px 0 5px}
+input{display:block;width:100%;border:1px solid #80683f;background:#181818;color:#f5f0e7;padding:15px;font:inherit;border-radius:2px}
+button{background:#d8b978;border:1px solid #d8b978;color:#101010;padding:13px 20px;cursor:pointer;font:600 14px Arial,sans-serif}
+button:disabled{opacity:.55;cursor:not-allowed}button.secondary{color:#d8b978;background:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #e8cc8e;outline-offset:3px}
+.panel{padding:27px;border:1px solid #493c29;background:#181818}
+.tabs{display:flex;gap:10px;margin-bottom:25px}.tabs button{flex:1}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.full{width:100%;margin-top:22px}
+#message{margin:20px 0;padding:14px;border:1px solid #80683f;white-space:pre-wrap;overflow-wrap:anywhere}
+#message:empty{display:none}#message.error{border-color:#e09191;color:#ffd2d2}
+.note{font-size:13px}footer{padding:25px;text-align:center;border-top:1px solid #493c29;color:#c4bcb0;font-size:12px}
+[hidden]{display:none!important}
+html[data-mode=light] body,html[data-mode=light] header{background:#faf8f3;color:#171717}
+html[data-mode=light] .panel,html[data-mode=light] input{background:#fff;color:#171717;border-color:#c8b58c}
+html[data-mode=light] p,html[data-mode=light] footer{color:#514a40}html[data-mode=light] h1,html[data-mode=light] header a{color:#78581e}
+html[data-mode=light] button.secondary{color:#78581e;border-color:#78581e}html[data-mode=light] #message.error{color:#8e1818}
+@media(max-width:500px){main{margin:25px auto}.panel{padding:18px}nav{gap:10px}}
+</style></head>
+<body><header><a class="brand" href="./">✦ STARLING GROUP</a><nav><a href="./" data-i18n="home">Accueil</a><a href="social.html" data-i18n="ideas">Idées</a><a href="account.html" aria-current="page" data-i18n="account">Compte</a></nav></header>
+<main><small>STARLING GROUP · ESPACE MEMBRE</small><h1 data-i18n="title">Mon compte</h1><p data-i18n="subtitle">Créez un compte personnel ou connectez-vous de façon sécurisée.</p>
+<div id="setup" class="panel" hidden><h2 data-i18n="unavailable">Inscription temporairement indisponible</h2><p data-i18n="setup">Le service de comptes n'est pas encore relié à un projet Supabase. Aucun compte n'est créé pour le moment.</p></div>
+<div id="guest" class="panel" hidden>
+<div class="tabs"><button id="login-tab" type="button" data-i18n="login">Connexion</button><button id="signup-tab" class="secondary" type="button" data-i18n="signup">Créer un compte</button></div>
+<form id="credential-form"><label for="email" data-i18n="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" required maxlength="254">
+<label for="password" data-i18n="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" minlength="8" required>
+<div id="nickname-wrapper" hidden><label for="nickname" data-i18n="nickname">Nom affiché</label><input id="nickname" type="text" maxlength="60" autocomplete="nickname"></div>
+<button id="submit-credentials" class="full" type="submit" data-i18n="login">Connexion</button></form>
+<div class="actions"><button id="forgot" class="secondary" type="button" data-i18n="forgot">Mot de passe oublié ?</button></div>
+<p class="note" data-i18n="no-password-storage">Le site ne stocke pas vos mots de passe : ils sont traités par Supabase Auth.</p></div>
+<div id="forgot-panel" class="panel" hidden><h2 data-i18n="forgot">Mot de passe oublié ?</h2><form id="forgot-form"><label for="reset-email" data-i18n="email">Adresse e-mail</label><input id="reset-email" type="email" required autocomplete="email"><button class="full" data-i18n="send-reset">Envoyer un lien de réinitialisation</button></form><button id="back-login" class="secondary" type="button" data-i18n="back">Retour à la connexion</button></div>
+<div id="recovery" class="panel" hidden><h2 data-i18n="new-password">Choisir un nouveau mot de passe</h2><form id="recovery-form"><label for="new-password" data-i18n="password">Mot de passe</label><input id="new-password" type="password" minlength="8" required autocomplete="new-password"><button class="full" data-i18n="update-password">Mettre à jour le mot de passe</button></form></div>
+<div id="signed-in" class="panel" hidden><h2 data-i18n="welcome">Bienvenue sur Starling Group</h2><p id="account-email"></p><form id="profile-form"><label for="display-name" data-i18n="nickname">Nom affiché</label><input id="display-name" maxlength="60" autocomplete="nickname"><button class="full" data-i18n="save-profile">Enregistrer mon profil</button></form><button id="logout" type="button" class="secondary full" data-i18n="logout">Se déconnecter</button></div>
+<p id="message" role="status" aria-live="polite"></p></main>
+<footer data-i18n="footer">Starling Group · Univers fictif · Vos identifiants sont gérés par Supabase Auth.</footer>
+<script src="settings.js" defer></script><script type="module">
+const I18N={
+fr:{home:"Accueil",ideas:"Idées",account:"Compte",title:"Mon compte",subtitle:"Créez un compte personnel ou connectez-vous de façon sécurisée.",unavailable:"Inscription temporairement indisponible",setup:"Le service de comptes n'est pas encore relié à un projet Supabase. Aucun compte n'est créé pour le moment.",login:"Connexion",signup:"Créer un compte",email:"Adresse e-mail",password:"Mot de passe",nickname:"Nom affiché",forgot:"Mot de passe oublié ?", "no-password-storage":"Le site ne stocke pas vos mots de passe : ils sont traités par Supabase Auth.","send-reset":"Envoyer un lien de réinitialisation",back:"Retour à la connexion","new-password":"Choisir un nouveau mot de passe","update-password":"Mettre à jour le mot de passe",welcome:"Bienvenue sur Starling Group","save-profile":"Enregistrer mon profil",logout:"Se déconnecter",footer:"Starling Group · Univers fictif · Vos identifiants sont gérés par Supabase Auth.",confirm:"Vérifiez votre boîte e-mail pour confirmer votre inscription.",sent:"Si cette adresse possède un compte, un lien de réinitialisation lui a été envoyé.",saved:"Votre profil est enregistré.",changed:"Mot de passe mis à jour.",in:"Connexion réussie.",out:"Déconnexion réussie.",error:"Une erreur est survenue.",load:"Impossible de charger le service d'authentification."},
+en:{home:"Home",ideas:"Ideas",account:"Account",title:"My account",subtitle:"Create a personal account or sign in securely.",unavailable:"Registration temporarily unavailable",setup:"Accounts are not connected to a Supabase project yet. No account can be created for now.",login:"Sign in",signup:"Create account",email:"Email address",password:"Password",nickname:"Display name",forgot:"Forgot password?","no-password-storage":"This site does not store passwords: Supabase Auth handles them.","send-reset":"Send password reset link",back:"Back to sign in","new-password":"Choose a new password","update-password":"Update password",welcome:"Welcome to Starling Group","save-profile":"Save my profile",logout:"Sign out",footer:"Starling Group · Fictional universe · Credentials managed by Supabase Auth.",confirm:"Check your email to confirm your registration.",sent:"If an account exists for this address, a reset link has been sent.",saved:"Profile saved.",changed:"Password updated.",in:"Signed in successfully.",out:"Signed out successfully.",error:"An error occurred.",load:"Could not load authentication."},
+ko:{home:"홈",ideas:"아이디어",account:"계정",title:"내 계정",subtitle:"안전하게 계정을 만들거나 로그인하세요.",unavailable:"가입 서비스 일시 중단",setup:"아직 Supabase 프로젝트가 연결되지 않아 계정을 만들 수 없습니다.",login:"로그인",signup:"계정 만들기",email:"이메일 주소",password:"비밀번호",nickname:"표시 이름",forgot:"비밀번호를 잊으셨나요?","no-password-storage":"비밀번호는 사이트가 아닌 Supabase Auth에서 관리합니다.","send-reset":"재설정 링크 보내기",back:"로그인으로 돌아가기","new-password":"새 비밀번호 설정","update-password":"비밀번호 변경",welcome:"Starling Group에 오신 것을 환영합니다","save-profile":"프로필 저장",logout:"로그아웃",footer:"Starling Group · 가상 세계 · 인증 정보는 Supabase Auth가 관리합니다.",confirm:"가입 확인 이메일을 확인하세요.",sent:"해당 계정이 존재하면 재설정 링크가 전송됩니다.",saved:"프로필이 저장되었습니다.",changed:"비밀번호가 변경되었습니다.",in:"로그인되었습니다.",out:"로그아웃되었습니다.",error:"오류가 발생했습니다.",load:"인증 서비스를 불러오지 못했습니다."}
+};
+let lang;try{lang=localStorage.getItem('sg-lang')||'fr'}catch{lang='fr'}if(!I18N[lang])lang='fr';const t=k=>I18N[lang][k]||I18N.fr[k];for(const e of document.querySelectorAll('[data-i18n]'))e.textContent=t(e.dataset.i18n);
+const $=id=>document.getElementById(id);let client=null,recovering=false,signup=false;function message(text,error=false){$('message').textContent=text;$('message').className=error?'error':''}
+function view(id){for(const x of ['setup','guest','forgot-panel','recovery','signed-in'])$(x).hidden=x!==id}
+function tab(reg){signup=reg;$('login-tab').classList.toggle('secondary',reg);$('signup-tab').classList.toggle('secondary',!reg);$('nickname-wrapper').hidden=!reg;$('password').autocomplete=reg?'new-password':'current-password';$('submit-credentials').textContent=t(reg?'signup':'login')}
+function showUser(user){$('account-email').textContent=user.email||'';$('display-name').value=String(user.user_metadata?.display_name||'');view('signed-in')}
+function err(error){message(error?.message||t('error'),true)}
+let cfg;try{cfg=await import('./supabase-config.js')}catch{}
+if(!cfg?.SUPABASE_URL||!cfg?.SUPABASE_PUBLISHABLE_KEY){view('setup')}
+else{
+try{
+const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm');
+client=createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+client.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){recovering=true;view('recovery')}else if(event==='SIGNED_OUT'){recovering=false;view('guest')}else if(event==='SIGNED_IN'&&!recovering&&session?.user)showUser(session.user)});
+const {data,error}=await client.auth.getUser();if(error&&error.name!=='AuthSessionMissingError')console.warn('Supabase authentication:',error.name);if(!recovering){if(data?.user)showUser(data.user);else view('guest')}
+}catch(e){view('setup');message(t('load'),true)}
+}
+$('login-tab').onclick=()=>tab(false);$('signup-tab').onclick=()=>tab(true);$('forgot').onclick=()=>{view('forgot-panel');message('')};$('back-login').onclick=()=>{view('guest');message('')};
+$('credential-form').onsubmit=async e=>{e.preventDefault();if(!client)return;const b=$('submit-credentials');b.disabled=true;message('');try{const email=$('email').value.trim(),password=$('password').value;if(signup){const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:new URL('account.html',location.href).href,data:{display_name:$('nickname').value.trim()}}});if(error)throw error;message(data.session?t('in'):t('confirm'))}else{const {error}=await client.auth.signInWithPassword({email,password});if(error)throw error;message(t('in'))}}catch(error){err(error)}finally{b.disabled=false}};
+$('forgot-form').onsubmit=async e=>{e.preventDefault();if(!client)return;const b=e.submitter;b.disabled=true;try{const {error}=await client.auth.resetPasswordForEmail($('reset-email').value.trim(),{redirectTo:new URL('account.html',location.href).href});if(error)throw error;message(t('sent'))}catch(error){err(error)}finally{b.disabled=false}};
+$('recovery-form').onsubmit=async e=>{e.preventDefault();if(!client)return;const b=e.submitter;b.disabled=true;try{const {error}=await client.auth.updateUser({password:$('new-password').value});if(error)throw error;recovering=false;const {data}=await client.auth.getUser();if(data?.user)showUser(data.user);else view('guest');message(t('changed'));history.replaceState(null,'',location.pathname)}catch(error){err(error)}finally{b.disabled=false}};
+$('profile-form').onsubmit=async e=>{e.preventDefault();if(!client)return;const {error}=await client.auth.updateUser({data:{display_name:$('display-name').value.trim()}});if(error)err(error);else message(t('saved'))};
+$('logout').onclick=async()=>{if(!client)return;const {error}=await client.auth.signOut();if(error)err(error);else message(t('out'))};
+</script></body></html>
