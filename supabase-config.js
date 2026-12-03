@@ -1,5 +1,3 @@
-// Configuration publique de Supabase Auth.
-// Remplir UNIQUEMENT avec l'URL de projet et la clé publishable (sb_publishable_...).
-// Ne jamais ajouter la clé secrète ou service_role dans un dépôt public.
-export const SUPABASE_URL = '';
-export const SUPABASE_PUBLISHABLE_KEY = '';
+// Public browser configuration; never use a service-role key here.
+export const SUPABASE_URL = 'https://zwuzenlawuzxvurecxmx.supabase.co';
+export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Gh3p-KI2s7fyr93oKZ6VNA_vVYLSCNm';
